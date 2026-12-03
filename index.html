@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Твоя станция в метро Нью-Йорка</title>
+<meta name="description" content="Не можешь определиться, какой идеологии бы придерживался твой персонаж, не можешь подобрать ему станцию? Не беда, пройди тест от его лица и посмотри, что предлагает тебе сам форум!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Твоя станция в метро Нью-Йорка">
+<meta property="og:description" content="Не можешь определиться, какой идеологии бы придерживался твой персонаж, не можешь подобрать ему станцию? Не беда, пройди тест от его лица и посмотри, что предлагает тебе сам форум!">
+<meta property="og:url" content="https://yainll.github.io/forum-nyc-test/">
+<meta property="og:image" content="https://yainll.github.io/forum-nyc-test/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="802">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#e9ece9;--ink:#141c1f;--mut:#56646a;--card:#f7f9f7;--line:#c9d0cc;--btn:#141c1f;--btnt:#f4f6f4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -34,8 +43,8 @@ h2{font-size:1.3rem;margin:1.2rem 0 .2rem}
 .row div{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
 .row div i{display:block;height:100%;background:var(--ink)}
 .row small{width:2.6rem;text-align:right;color:var(--mut)}
-.alts{display:flex;gap:.6rem;margin:.5rem 0 1rem}
-.alts div{flex:1;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:.6rem .7rem;font-size:.95rem}
+.alts{display:flex;flex-wrap:wrap;gap:.6rem;margin:.5rem 0 1rem}
+.alts div{flex:1 1 40%;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:.6rem .7rem;font-size:.95rem}
 .alts span{display:block;color:var(--mut);font-size:.85rem}
 .sh{background:var(--card);border:1.5px dashed var(--line);border-radius:8px;padding:.6rem .8rem;font-size:.9rem;user-select:all}
 </style>
@@ -43,7 +52,10 @@ h2{font-size:1.3rem;margin:1.2rem 0 .2rem}
 <body>
 <main id="app"></main>
 <script>
-const BOT="";
+const BOT="https://t.me/forumnycbot";
+const SL=["citadel","uley","kotel","obitel","polis","ogorodnaya","medicinskaya","sklady","stroyka","most","energouzel","forpost","tolkuchka","uzel","konechnaya","kladbishche","shveynaya","zhuzel","hlebnaya","kamenolomnya","gospital","dyra","rynok","svyaznoy","shlyuz"];
+const IS={c:"konservatory",v:"veruyushchie",a:"anarhisty",t:"tehnokraty",r:"radikaly",f:"fatalisty",h:"gumanisty",s:"odinochki"};
+const RS={W:"stalker",M:"medik",T:"torgovec",F:"boevoy",K:"master",B:"inzhener"};
 const I={c:["Консерваторы","Мир рухнул из-за хаоса. Спасёт только железный порядок, дисциплина и распределение по карточкам."],
 v:["Верующие","Щелчок был карой за гордыню, а метро стало ковчегом. Труд, молитва, никакого оружия."],
 a:["Анархисты","Любая власть — это новый Щелчок. Свобода важнее сытости, а спорные вопросы решает сходка."],
@@ -69,20 +81,29 @@ const S=[
 ["Толкучка","Atlantic Av-Barclays Ctr","#e8812a","s2 a1 f1","T3 F1","Малый торговый узел: торговцы, наёмники, путешественники."],
 ["Узел связи","Grand Central-42 St","#e6b800","s2 t1 f1","B2 W1 T1","Гонцы ловят эфир и обрывки сигналов из других городов."],
 ["Конечная","Euclid Av","#1c6fd6","a3 r1","F2 W1","Последняя обжитая станция. Дальше только отшельники и мутанты."],
-["Кладбище","125 St, красная ветка","#d33a2f","r3 s1","W2 F2","Людей нет. Есть вещи мёртвых и прячущиеся мутанты."]];
+["Кладбище","125 St, красная ветка","#d33a2f","r3 s1","W2 F2","Людей нет. Есть вещи мёртвых и прячущиеся мутанты."],
+["Швейная","Bedford Av","#e6b800","f2 a1 s1","K3","Швейники, писари и стеклодувы делают вещи руками и не служат ни одному государству."],
+["Ж!узел","Canal St","#e6b800","s2 f1 a1","W2 T2","Грузчики, носильщики и путешественники встречаются, но не задерживаются. Тут легко найти или потерять попутчика."],
+["Хлебная","Prospect Park","#e8812a","h3 f1","K2 M1","Фермеры, грибники и крольчатники кормят соседнюю Толкучку."],
+["Каменоломня","Church Av","#e8812a","f2 h1 c1","K3 F1","Шахтёры и строители добывают материалы для ремонта станций."],
+["Госпиталь","59 St-Columbus Circle","#d33a2f","r2 s2","M2 W2","Здесь можно найти лекарства и бинты, но охрана не любит, когда берут без спроса."],
+["Дыра","Dyckman St","#d33a2f","s2 r2","W3","Открытый участок пути и выход на поверхность."],
+["Рынок","Flushing-Main St","#e05aa8","s3","W2 T1","Руины старого рынка. Тут живут отшельники, которые ушли из Улья, но не хотят на красную ветку."],
+["Связной узел","W 4 St-Washington Sq","#1c6fd6","t2 f1 s1","B2 K1","Отсюда идут кабели к другим станциям."],
+["Шлюз","Jamaica Center","#8a8f94","a2 r2 s1","F2 W2","Последний пост перед чёрной зоной. Свободные не пускают дальше."]];
 const Q=[
-["Еда и патроны на исходе. Что делаешь?",[["Иду на поверхность: рискну","W2 s1 r1"],["Торгуюсь: у всех что-то найдётся","T2 a1 f1"],["Встаю в очередь за пайком: порядок есть порядок","c2 F1"],["Делюсь с теми, у кого нет совсем ничего","h2 M1"]]],
-["Чего ты боишься больше всего?",[["Хаоса и беззакония","c2 F1"],["Жить под чужим сапогом","a2 s1"],["Что знания будут забыты","t2 B1"],["Умереть зря, не в бою","r2 F1"],["Гнева небес и греха","v2"]]],
-["Что такое Щелчок?",[["Кара за гордыню человечества","v3"],["Техническая ошибка, её можно исправить","t2 B2"],["Итог того, что люди отказались от правил","c3"],["Случилось и случилось. Фильтры сами себя не починят","f2 K1"]]],
-["Мутант просится на станцию. Ты…",[["Пущу и помогу: он больной, а не монстр","h3 M1"],["Изучу: это эволюционный скачок","t2 B1"],["Прогоню или изолирую: это угроза","c2 r1 F1"],["Пусть чинит генератор, если умеет","f2 K1"],["Мне всё равно, пока не агрессивен","a1 s1"]]],
-["Как решать споры на станции?",[["Совет и суд по закону","c2"],["Сходка: кто громче, тот и прав","a3"],["Молитва и мирные слова","v2 h1"],["Никак. Ухожу: не мой спор","s3"]]],
+["Еда и патроны на исходе. Что делаешь?",[["Иду на поверхность: рискну","W2 s1 r1"],["Торгуюсь: у всех что-то найдётся","T2 a1 f1"],["Встаю в очередь за пайком: порядок есть порядок","c2 F1"],["Делюсь с теми, у кого нет совсем ничего","h2 M1"],["Молюсь и жду: небо не оставит","v2 f1"],["Считаю запасы и придумываю, как их растянуть","t2 B1"],["Иду чинить фильтры и теплицы","K2 f1"]]],
+["Чего ты боишься больше всего?",[["Хаоса и беззакония","c2 F1"],["Жить под чужим сапогом","a2 s1"],["Что знания будут забыты","t2 B1"],["Умереть зря, не в бою","r2 F1"],["Гнева небес и греха","v2"],["Потерять близких","f2 h1"],["Что умрут чужие, а я не помог","h2 M1"]]],
+["Что такое Щелчок?",[["Кара за гордыню человечества","v3"],["Техническая ошибка, её можно исправить","t2 B2"],["Итог того, что люди отказались от правил","c3"],["Случилось и случилось. Фильтры сами себя не починят","f2 K1"],["Расплата за то, что мы не слушали друг друга","h3"],["Власть снова решила за всех, и это не конец","a3"],["Начало конца: дальше будет только хуже","r3"],["Неважно. Важно, что делать теперь","s2 W1"]]],
+["Мутант просится на станцию. Ты…",[["Пущу и помогу: он больной, а не монстр","h3 M1"],["Изучу: это эволюционный скачок","t2 B1"],["Прогоню или изолирую: это угроза","c2 r1 F1"],["Пусть чинит генератор, если умеет","f2 K1"],["Мне всё равно, пока не агрессивен","a1 s1"],["Помолюсь за него: на всё воля небес","v2 M1"],["Выменяю у него что-нибудь полезное","T2 s1"],["Пристрелю на месте: лучше перебдеть","r3 F2"],["Отведу туда, где его примут, и уйду","s2 W1"],["Я сам мутант, помогу ему","h2 s1 M1"]]],
+["Как решать споры на станции?",[["Совет и суд по закону","c2"],["Сходка: кто громче, тот и прав","a3"],["Молитва и мирные слова","v2 h1"],["Никак. Ухожу: не мой спор","s3"],["Решает тот, кто сильнее","r2 F1"],["Выслушаю обе стороны и найду компромисс","h2 t1"],["Пусть решат старшие станции","f2 c1"],["Разберём фактами и расчётами","t2 B1"]]],
 ["Чем ты занят в обычный день?",[["Чиню, строю, копаю","K3"],["Лечу и ухаживаю","M3 h1"],["Торгую и ищу выгоду","T3"],["Считаю дозы, читаю, чиню приборы","B3 t1"],["Охраняю и патрулирую","F3 c1"],["Хожу на поверхность","W3 s1"]]],
 ["Какой у тебя девиз?",[["Порядок нас спасёт","c3"],["Мы очистимся и выйдем прощёнными","v3"],["Свобода важнее сытости","a3"],["Знание не отнимет даже Щелчок","t2 B1"],["Красиво закончить и забрать врагов с собой","r3"],["Умирать больно, поэтому живём","f3"],["Жизнь священна, делимся","h3"],["Я сам по себе","s3"]]],
-["Собираешься на вылазку. Что берёшь?",[["Дозиметр и карту","B2 W1 t1"],["Дробовик и патроны","F2 r1"],["Аптечку","M2 h1"],["Товар для обмена","T2 s1"],["Инструменты: вдруг что-то сломано","K2 f1"]]]];
+["Собираешься на вылазку. Что берёшь?",[["Дозиметр и карту","B2 W1 t1"],["Дробовик и патроны","F2 r1"],["Аптечку","M2 h1"],["Товар для обмена","T2 s1"],["Инструменты: вдруг что-то сломано","K2 f1"],["Свечу и молитвенник","v2"],["Только нож и лёгкий рюкзак","s2 W2"]]]];
 const app=document.getElementById("app");
 let n=0,ig={},rg={};
 function intro(){n=0;ig={};rg={};
-app.innerHTML=`<h1>Твоя станция в метро Нью-Йорка</h1><p>Восемь вопросов. Узнаешь, какой идеологии ты придерживаешься, на какой станции тебе жить и кем играть на форуме.</p><button class="go" data-a="start">Начать</button><p class="mut">Ролевой форум FORUM NYC. Marvel × «Метро 2033». 18+.</p>`}
+app.innerHTML=`<h1>Твоя станция в метро Нью-Йорка</h1><p>Не можешь определиться, какой идеологии бы придерживался твой персонаж, не можешь подобрать ему станцию? Не беда, пройди тест от его лица и посмотри, что предлагает тебе сам форум!</p><button class="go" data-a="start">Начать</button><p class="mut">Ролевой форум FORUM NYC. Marvel × «Метро 2033».</p>`}
 function ask(){const[t,a]=Q[n];
 app.innerHTML=`<div class="bar"><i style="width:${n/Q.length*100}%"></i></div><p class="mut">Вопрос ${n+1} из ${Q.length}</p><p class="q">${t}</p>`+a.map((x,i)=>`<button class="o" data-i="${i}">${x[0]}</button>`).join("")}
 function add(w){w.split(" ").forEach(x=>{const k=x[0],o=k===k.toLowerCase()?ig:rg;o[k]=(o[k]||0)+Number(x[1])})}
@@ -92,7 +113,7 @@ const iK=rank(ig,Object.keys(I)),rK=rank(rg,Object.keys(R));
 const sc=S.map(s=>{let v=0;s[3].split(" ").forEach(w=>v+=1.5*w[1]*(ig[w[0]]||0));s[4].split(" ").forEach(w=>v+=Number(w[1])*(rg[w[0]]||0));return v});
 const ord=S.map((s,i)=>i).sort((a,b)=>sc[b]-sc[a]);
 const st=S[ord[0]],tot=Object.values(ig).reduce((a,b)=>a+b,0)||1;
-const share=`Я — ${I[iK[0]][0]}, моя станция — «${st[0]}» (${st[1]}). А ты кто в метро Нью-Йорка? ${location.href}`;
+const deep=BOT+"?start=q_"+SL[ord[0]]+"_"+IS[iK[0]]+"_"+RS[rK[0]];
 app.innerHTML=`<p class="mut">Твой результат</p>
 <div class="sign" style="--c:${st[2]}"><i class="dot"></i><div><b>${st[0]}</b><span>${st[1]}</span></div></div>
 <p>${st[5]}</p>
@@ -100,18 +121,13 @@ app.innerHTML=`<p class="mut">Твой результат</p>
 ${iK.slice(0,3).map(k=>`<div class="row"><em>${I[k][0]}</em><div><i style="width:${Math.round((ig[k]||0)/tot*100)}%"></i></div><small>${Math.round((ig[k]||0)/tot*100)}%</small></div>`).join("")}
 <h2>Роль: ${R[rK[0]]}</h2>
 <h2>Ещё подошли бы</h2>
-<div class="alts">${[ord[1],ord[2]].map(i=>`<div style="--c:${S[i][2]}"><b>${S[i][0]}</b><span>${S[i][1]}</span></div>`).join("")}</div>
-<p class="sh">${share}</p>
-<button class="go" data-a="copy">Скопировать результат</button>
-${BOT?`<a class="go" href="${BOT}">Играть за эту роль</a>`:""}
+<div class="alts">${[ord[1],ord[2],ord[3]].map(i=>`<div style="--c:${S[i][2]}"><b>${S[i][0]}</b><span>${S[i][1]}</span></div>`).join("")}</div>
+<a class="go" href="${deep}" target="_blank" rel="noopener">Вступить через бота</a>
 <button class="go alt" data-a="again">Пройти заново</button>`;
-window.scrollTo(0,0);app.dataset.share=share}
+window.scrollTo(0,0)}
 app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
 if(b.dataset.a==="start"){ask()}
 else if(b.dataset.a==="again"){intro()}
-else if(b.dataset.a==="copy"){
-const t=app.dataset.share;
-(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Скопировано"}).catch(()=>{b.textContent="Выделите текст выше и скопируйте"})}
 else if(b.dataset.i!==undefined){add(Q[n][1][Number(b.dataset.i)][1]);n++;n<Q.length?ask():done()}});
 intro();
 </script>
