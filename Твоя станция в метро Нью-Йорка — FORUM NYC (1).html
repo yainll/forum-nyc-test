@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Твоя станция в метро Нью-Йорка</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#e9ece9;--ink:#141c1f;--mut:#56646a;--card:#f7f9f7;--line:#c9d0cc;--btn:#141c1f;--btnt:#f4f6f4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1417;--ink:#e7ece9;--mut:#93a0a5;--card:#182026;--line:#2a353c;--btn:#e7ece9;--btnt:#0f1417;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1417;--ink:#e7ece9;--mut:#93a0a5;--card:#182026;--line:#2a353c;--btn:#e7ece9;--btnt:#0f1417;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:34rem;margin:0 auto;padding:1.25rem 1rem 2.5rem}
+h1{font-size:1.8rem;line-height:1.15;margin:.4rem 0 .7rem;letter-spacing:-.01em}
+p{margin:.4rem 0 .9rem}
+.mut{color:var(--mut);font-size:.9rem}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:.6rem 0 1.3rem}
+.bar i{display:block;height:100%;background:var(--ink)}
+.q{font-size:1.3rem;line-height:1.3;font-weight:700;margin:0 0 .9rem}
+.o,.go{display:block;width:100%;font:inherit;border-radius:10px;cursor:pointer;text-decoration:none}
+.o{text-align:left;color:var(--ink);background:var(--card);border:1.5px solid var(--line);padding:.8rem .9rem;margin:0 0 .55rem}
+.o:hover{border-color:var(--ink)}
+.go{text-align:center;color:var(--btnt);background:var(--btn);border:1.5px solid var(--btn);padding:.8rem .9rem;margin:.55rem 0;font-weight:700}
+.go.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.sign{background:#12181b;color:#fff;border-radius:8px;padding:1rem 1.1rem;display:flex;gap:.9rem;align-items:center;margin:.5rem 0 1rem}
+.dot{flex:none;width:3.2rem;height:3.2rem;border-radius:50%;background:var(--c)}
+.sign b{display:block;font-size:1.9rem;line-height:1.1}
+.sign span{opacity:.8;font-size:.9rem}
+h2{font-size:1.3rem;margin:1.2rem 0 .2rem}
+.row{display:flex;align-items:center;gap:.6rem;margin:.4rem 0;font-size:.95rem}
+.row em{flex:none;width:7.2rem;font-style:normal}
+.row div{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.row div i{display:block;height:100%;background:var(--ink)}
+.row small{width:2.6rem;text-align:right;color:var(--mut)}
+.alts{display:flex;gap:.6rem;margin:.5rem 0 1rem}
+.alts div{flex:1;background:var(--card);border:1.5px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:.6rem .7rem;font-size:.95rem}
+.alts span{display:block;color:var(--mut);font-size:.85rem}
+.sh{background:var(--card);border:1.5px dashed var(--line);border-radius:8px;padding:.6rem .8rem;font-size:.9rem;user-select:all}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const BOT="";
+const I={c:["Консерваторы","Мир рухнул из-за хаоса. Спасёт только железный порядок, дисциплина и распределение по карточкам."],
+v:["Верующие","Щелчок был карой за гордыню, а метро стало ковчегом. Труд, молитва, никакого оружия."],
+a:["Анархисты","Любая власть — это новый Щелчок. Свобода важнее сытости, а спорные вопросы решает сходка."],
+t:["Технократы","Мир сломался, значит, его можно починить. Знания и технологии важнее веры и мечей."],
+r:["Радикалы","Человечество уже мертво. Остаётся красиво закончить в бою."],
+f:["Фаталисты","Не до идей: кормить детей, чинить фильтры и держаться на плаву."],
+h:["Гуманисты","Если не объединиться даже с теми, кто выглядит как чудовище, умрут все. Делимся едой и лечим каждого."],
+s:["Одиночки","Ни одна идея не по душе. Дрейфуешь со станции на станцию и знаешь больше, чем говоришь."]};
+const R={W:"Сталкер",M:"Медик",T:"Торговец",F:"Боевой дозор или наёмник",K:"Рабочий или мастер",B:"Инженер или учёный"};
+const S=[
+["Цитадель","Fulton St","#1c6fd6","c3 t1","F2 B1","Самый строгий район: охрана на каждом углу и суды по довоенным законам."],
+["Улей","Times Sq-42 St","#e6b800","f3 h1","K1 T1 M1","Огромный жилой муравейник. Шумно, тесно, но жизнь кипит."],
+["Котёл","14 St-Union Sq","#2e9e4f","a3 s1","T2 F1","Базар без власти. Любой может выйти на платформу и кричать что угодно."],
+["Обитель","125 St","#2e9e4f","v3 h1","M1 K1","Тихо и строго: ни оружия, ни лжи. Убежище в обмен на труд."],
+["Полис","Grand Central-42 St","#2e9e4f","t3","B3","Последние учёные, врачи и поэты. Под землёй сохранился архив знаний."],
+["Огородная","Grand Army Plaza","#e6b800","h3 f1","K2 M1","Огородники и травники растят еду в тоннелях. Здесь кормят и не гонят."],
+["Медицинская","59 St","#2e9e4f","h2 s1 t1","M3","Отвергнутые медики и дозиметристы. Пускают только по делу."],
+["Склады","Junius St","#2e9e4f","f2 s1 a1","K2 T1","Грязно, зато есть всё. Старое разбирают, чтобы построить новое."],
+["Стройка","Hoyt-Schermerhorn","#2e9e4f","f2 h1","K3","Строители и шахтёры чинят обрушения и копают новые тоннели."],
+["Мост","Brooklyn Bridge-City Hall","#2e9e4f","s3 a1","W3","Отсюда уходят наверх сталкеры, разведчики и гонцы."],
+["Энергоузел","14 St/8 Av","#1c6fd6","t3 c1","B2 K1","Инженерный совет даёт свет половине метро."],
+["Северный форпост","Inwood-207 St","#1c6fd6","c2 r2","F3 W1","Военные готовятся к вылазкам и не пускают гражданских."],
+["Толкучка","Atlantic Av-Barclays Ctr","#e8812a","s2 a1 f1","T3 F1","Малый торговый узел: торговцы, наёмники, путешественники."],
+["Узел связи","Grand Central-42 St","#e6b800","s2 t1 f1","B2 W1 T1","Гонцы ловят эфир и обрывки сигналов из других городов."],
+["Конечная","Euclid Av","#1c6fd6","a3 r1","F2 W1","Последняя обжитая станция. Дальше только отшельники и мутанты."],
+["Кладбище","125 St, красная ветка","#d33a2f","r3 s1","W2 F2","Людей нет. Есть вещи мёртвых и прячущиеся мутанты."]];
+const Q=[
+["Еда и патроны на исходе. Что делаешь?",[["Иду на поверхность: рискну","W2 s1 r1"],["Торгуюсь: у всех что-то найдётся","T2 a1 f1"],["Встаю в очередь за пайком: порядок есть порядок","c2 F1"],["Делюсь с теми, у кого нет совсем ничего","h2 M1"]]],
+["Чего ты боишься больше всего?",[["Хаоса и беззакония","c2 F1"],["Жить под чужим сапогом","a2 s1"],["Что знания будут забыты","t2 B1"],["Умереть зря, не в бою","r2 F1"],["Гнева небес и греха","v2"]]],
+["Что такое Щелчок?",[["Кара за гордыню человечества","v3"],["Техническая ошибка, её можно исправить","t2 B2"],["Итог того, что люди отказались от правил","c3"],["Случилось и случилось. Фильтры сами себя не починят","f2 K1"]]],
+["Мутант просится на станцию. Ты…",[["Пущу и помогу: он больной, а не монстр","h3 M1"],["Изучу: это эволюционный скачок","t2 B1"],["Прогоню или изолирую: это угроза","c2 r1 F1"],["Пусть чинит генератор, если умеет","f2 K1"],["Мне всё равно, пока не агрессивен","a1 s1"]]],
+["Как решать споры на станции?",[["Совет и суд по закону","c2"],["Сходка: кто громче, тот и прав","a3"],["Молитва и мирные слова","v2 h1"],["Никак. Ухожу: не мой спор","s3"]]],
+["Чем ты занят в обычный день?",[["Чиню, строю, копаю","K3"],["Лечу и ухаживаю","M3 h1"],["Торгую и ищу выгоду","T3"],["Считаю дозы, читаю, чиню приборы","B3 t1"],["Охраняю и патрулирую","F3 c1"],["Хожу на поверхность","W3 s1"]]],
+["Какой у тебя девиз?",[["Порядок нас спасёт","c3"],["Мы очистимся и выйдем прощёнными","v3"],["Свобода важнее сытости","a3"],["Знание не отнимет даже Щелчок","t2 B1"],["Красиво закончить и забрать врагов с собой","r3"],["Умирать больно, поэтому живём","f3"],["Жизнь священна, делимся","h3"],["Я сам по себе","s3"]]],
+["Собираешься на вылазку. Что берёшь?",[["Дозиметр и карту","B2 W1 t1"],["Дробовик и патроны","F2 r1"],["Аптечку","M2 h1"],["Товар для обмена","T2 s1"],["Инструменты: вдруг что-то сломано","K2 f1"]]]];
+const app=document.getElementById("app");
+let n=0,ig={},rg={};
+function intro(){n=0;ig={};rg={};
+app.innerHTML=`<h1>Твоя станция в метро Нью-Йорка</h1><p>Восемь вопросов. Узнаешь, какой идеологии ты придерживаешься, на какой станции тебе жить и кем играть на форуме.</p><button class="go" data-a="start">Начать</button><p class="mut">Ролевой форум FORUM NYC. Marvel × «Метро 2033». 18+.</p>`}
+function ask(){const[t,a]=Q[n];
+app.innerHTML=`<div class="bar"><i style="width:${n/Q.length*100}%"></i></div><p class="mut">Вопрос ${n+1} из ${Q.length}</p><p class="q">${t}</p>`+a.map((x,i)=>`<button class="o" data-i="${i}">${x[0]}</button>`).join("")}
+function add(w){w.split(" ").forEach(x=>{const k=x[0],o=k===k.toLowerCase()?ig:rg;o[k]=(o[k]||0)+Number(x[1])})}
+function done(){
+const rank=(o,ks)=>ks.slice().sort((a,b)=>(o[b]||0)-(o[a]||0));
+const iK=rank(ig,Object.keys(I)),rK=rank(rg,Object.keys(R));
+const sc=S.map(s=>{let v=0;s[3].split(" ").forEach(w=>v+=1.5*w[1]*(ig[w[0]]||0));s[4].split(" ").forEach(w=>v+=Number(w[1])*(rg[w[0]]||0));return v});
+const ord=S.map((s,i)=>i).sort((a,b)=>sc[b]-sc[a]);
+const st=S[ord[0]],tot=Object.values(ig).reduce((a,b)=>a+b,0)||1;
+const share=`Я — ${I[iK[0]][0]}, моя станция — «${st[0]}» (${st[1]}). А ты кто в метро Нью-Йорка? ${location.href}`;
+app.innerHTML=`<p class="mut">Твой результат</p>
+<div class="sign" style="--c:${st[2]}"><i class="dot"></i><div><b>${st[0]}</b><span>${st[1]}</span></div></div>
+<p>${st[5]}</p>
+<h2>Идеология: ${I[iK[0]][0]}</h2><p>${I[iK[0]][1]}</p>
+${iK.slice(0,3).map(k=>`<div class="row"><em>${I[k][0]}</em><div><i style="width:${Math.round((ig[k]||0)/tot*100)}%"></i></div><small>${Math.round((ig[k]||0)/tot*100)}%</small></div>`).join("")}
+<h2>Роль: ${R[rK[0]]}</h2>
+<h2>Ещё подошли бы</h2>
+<div class="alts">${[ord[1],ord[2]].map(i=>`<div style="--c:${S[i][2]}"><b>${S[i][0]}</b><span>${S[i][1]}</span></div>`).join("")}</div>
+<p class="sh">${share}</p>
+<button class="go" data-a="copy">Скопировать результат</button>
+${BOT?`<a class="go" href="${BOT}">Играть за эту роль</a>`:""}
+<button class="go alt" data-a="again">Пройти заново</button>`;
+window.scrollTo(0,0);app.dataset.share=share}
+app.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+if(b.dataset.a==="start"){ask()}
+else if(b.dataset.a==="again"){intro()}
+else if(b.dataset.a==="copy"){
+const t=app.dataset.share;
+(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent="Скопировано"}).catch(()=>{b.textContent="Выделите текст выше и скопируйте"})}
+else if(b.dataset.i!==undefined){add(Q[n][1][Number(b.dataset.i)][1]);n++;n<Q.length?ask():done()}});
+intro();
+</script>
+</body>
+</html>
